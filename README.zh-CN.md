@@ -1,3 +1,26 @@
+# 图文写作
+
+[English](README.md) · [技能入口](skills/illustrated-writing/SKILL.md) · [来源与许可](skills/illustrated-writing/licenses/NOTICE.md)
+
+把录音、课件、照片交给助手，说明读者和语言就可以开始。助手自己选取讲述角度和图片，把图放到对应段落，回查原声和资料，交付可离线阅读的图文稿。
+
+> 请用 $illustrated-writing 给没来现场的读者写一篇英文特稿。选用能解释内容的现场照片和课件，附上来源，先把稿子交给我。
+
+## 安装与使用
+
+只把 [illustrated-writing](skills/illustrated-writing) 整个目录复制到宿主的技能目录。也可以在仓库根目录运行 `python3 scripts/package_illustrated.py dist/illustrated-writing.zip`，把生成的包解压到技能目录。包内只有一个入口，不依赖 Sepia、Claude Blog 或 Pol。
+
+入口按需打开[讲座整理](skills/illustrated-writing/workflows/lecture.md)、[图文创作](skills/illustrated-writing/workflows/article.md)、[审稿改写](skills/illustrated-writing/workflows/revision.md)或[翻译](skills/illustrated-writing/workflows/translation.md)。模型和沙箱由宿主提供。选图需要读图能力，核对原声需要能够听取音频。
+
+使用 Python 3.10 以上版本。处理图片和课件分别需要 Pillow 和 pypdfium2，转换 PPTX 还需要 LibreOffice，测量录音需要 FFmpeg。可用已有转写，或用已安装的本地 Whisper 模型。详见[录音处理](skills/illustrated-writing/references/audio.md)、[素材整理](skills/illustrated-writing/references/media-prep.md)、[稿件格式](skills/illustrated-writing/references/article.md)和[校验交付](skills/illustrated-writing/steps/deliver.md)。
+
+HTML 自带图片、放大阅读和来源跳转，可以打印成 PDF。工具只生成本地文件。原始素材、引语记录和未发表稿件请放在仓库之外。发布需另行决定。
+
+---
+
+<details>
+<summary>Sepia 原始文档</summary>
+
 # sepia
 
 [English](README.md) | [繁體中文](README.zh-TW.md) | **简体中文** | [日本語](README.ja.md)
@@ -317,3 +340,5 @@ sepia 任何人都能免费使用，不需要注册账号。每条规则背后�
 ## 许可证
 
 MIT
+
+</details>

@@ -1,3 +1,53 @@
+# Illustrated Writing
+
+[简体中文](README.zh-CN.md) · [Skill entry](skills/illustrated-writing/SKILL.md) · [Attribution](skills/illustrated-writing/licenses/NOTICE.md)
+
+One independent Agent Skill for turning recordings, slides and photographs into an illustrated article. The agent chooses an angle, reads the actual figures, listens back to quotations and writes in the requested language. The local tools prepare media, check references and produce a self-contained HTML edition with image zoom, source links and print styling.
+
+> Use $illustrated-writing to write an English feature for people who missed this talk. Pick the photographs and slides that help tell the story. Return the article privately.
+
+## Install only this skill
+
+Copy the complete [illustrated-writing directory](skills/illustrated-writing) into your host's skills directory. For example, from this checkout to a project that uses Agent Skills, choose a destination that does not already exist.
+
+```sh
+mkdir -p ../my-project/.agents/skills
+cp -R skills/illustrated-writing ../my-project/.agents/skills/
+```
+
+To build a portable archive from the repository root, run `python3 scripts/package_illustrated.py dist/illustrated-writing.zip`. Unzip it inside a skills directory. The archive contains one entry point and all its runtime files. The parent repository includes the original Sepia plugins, which are independent of this installation.
+
+## How it works
+
+The [router](skills/illustrated-writing/SKILL.md) selects one workflow. Each step names the next reference to open. An article can use a reported feature, an explainer, an essay or a voice derived from authorized writing samples.
+
+| Request | Workflow |
+| --- | --- |
+| Cover a talk, workshop or interview | [Lecture](skills/illustrated-writing/workflows/lecture.md) |
+| Develop a visual story from research or notes | [Article](skills/illustrated-writing/workflows/article.md) |
+| Review, make a small correction or rewrite | [Revision](skills/illustrated-writing/workflows/revision.md) |
+| Produce a parallel language edition | [Translation](skills/illustrated-writing/workflows/translation.md) |
+
+The host supplies the model, media access and any sandbox. Use a model with image input for visual selection and an audio-capable host for listening checks. Keep untrusted media in a network-isolated workspace. The scripts have no model credentials and never publish an article. Use only material the chosen host may process. Keep the source directory separate from this repository.
+
+## Local tools
+
+Use Python 3.10+ with Pillow for images and pypdfium2 for decks. LibreOffice converts PPTX. FFmpeg measures audio and splits recordings. Install optional dependencies only for the media in use.
+
+1. [Prepare audio](skills/illustrated-writing/references/audio.md) from a timestamped transcript or local Whisper output. Compare actual recording duration with speech coverage.
+2. [Prepare the media](skills/illustrated-writing/references/media-prep.md) and review the contact sheets. Inspect the original slides if a font or diagram looks wrong.
+3. Draft in the [article format](skills/illustrated-writing/references/article.md). Keep working evidence separate from the reading copy.
+4. [Check and render](skills/illustrated-writing/steps/deliver.md). Structural checks cover figure reuse, credits, citations, translation order and quote text. Listen for speaker and timing, and verify scientific claims against primary sources. Print the HTML to PDF for a paginated edition.
+
+## Test
+
+From the repository root, with the media dependencies and python-pptx installed, run `python3 -m unittest discover -s tests`. Tests for unavailable optional tools may skip. Fixtures are synthetic. The package tests extract a clean archive and run its tools away from the checkout.
+
+---
+
+<details>
+<summary>Original Sepia documentation</summary>
+
 # sepia
 
 **English** | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
@@ -317,3 +367,5 @@ You can use sepia for free without an account. The research behind every rule is
 ## License
 
 MIT
+
+</details>
