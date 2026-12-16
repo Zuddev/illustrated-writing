@@ -4,7 +4,9 @@
 
 One independent Agent Skill for turning recordings, slides and photographs into an illustrated article. The agent chooses an angle, reads the actual figures, listens back to quotations and writes in the requested language. The local tools prepare media, check references and produce a self-contained HTML edition with image zoom, source links and print styling.
 
-> Use $illustrated-writing to write an English feature for people who missed this talk. Pick the photographs and slides that help tell the story. Return the article privately.
+> Use $illustrated-writing to turn this lecture into an English article. Choose the photographs and slides that make the ideas clear. Return the article privately.
+
+Educational talks default to a stand-alone explanation of the subject. Ask for event coverage to tell the story of the session.
 
 ## Install only this skill
 
@@ -23,7 +25,7 @@ The [router](skills/illustrated-writing/SKILL.md) selects one workflow. Each ste
 
 | Request | Workflow |
 | --- | --- |
-| Cover a talk, workshop or interview | [Lecture](skills/illustrated-writing/workflows/lecture.md) |
+| Write from a talk, workshop or interview | [Lecture](skills/illustrated-writing/workflows/lecture.md) |
 | Develop a visual story from research or notes | [Article](skills/illustrated-writing/workflows/article.md) |
 | Review, make a small correction or rewrite | [Revision](skills/illustrated-writing/workflows/revision.md) |
 | Produce a parallel language edition | [Translation](skills/illustrated-writing/workflows/translation.md) |

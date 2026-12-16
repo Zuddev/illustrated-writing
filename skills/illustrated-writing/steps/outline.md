@@ -1,6 +1,6 @@
 # Editorial plan
 
-Decide who will read this and the one question the article can answer. Distinguish the question the speaker promised to answer from the one the evidence actually answers.
+Decide who will read this and the one question the article can answer. Let the evidence determine how much of the question can be answered.
 
 Choose a shape from the evidence. An explanation needs an observable mechanism, a comparison needs a common test, a reported feature needs a scene or an exchange, and an argument needs the strongest counterexample. Drop an unsupported frame rather than supply missing evidence. With a talk, check the closing discussion before committing to the premise.
 

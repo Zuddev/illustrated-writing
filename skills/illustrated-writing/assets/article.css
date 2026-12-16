@@ -173,6 +173,6 @@ dialog :focus-visible { outline: 2px solid var(--paper); outline-offset: -3px; }
   }
   p { orphans: 3; widows: 3; }
   header, h2, img, footer h2, footer li:first-child { break-after: avoid; }
-  figure, blockquote, li { break-inside: avoid; }
+  figure, blockquote, footer, li { break-inside: avoid; }
   small, figcaption { break-before: avoid; }
 }

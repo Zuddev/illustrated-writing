@@ -1,15 +1,15 @@
 ---
 name: illustrated-writing
-description: Write or edit an illustrated article from a talk, recording, transcript, slide deck, photographs, notes or an existing draft. Select real figures, check claims and deliver a portable article. Use for a visual feature or lecture write-up, not routine chat.
+description: Write or edit an illustrated article from a talk, recording, transcript, slide deck, photographs, notes or an existing draft. Select real figures, check claims and deliver a portable article. Use for illustrated explanations, features and lecture write-ups.
 ---
 
 # Illustrated Writing
 
-Choose one workflow by the requested outcome. A lecture with slides is still a lecture.
+Choose one workflow by outcome. Editing or translating an existing article takes priority over its source format.
 
 | Outcome | Read |
 | --- | --- |
-| Report a talk, workshop, interview or panel | [Lecture](workflows/lecture.md) |
+| Write from a talk, workshop, interview or panel | [Lecture](workflows/lecture.md) |
 | Explain an idea using notes, photographs or slides | [Article](workflows/article.md) |
 | Check, edit or rewrite an existing draft | [Revision](workflows/revision.md) |
 | Make a second language edition | [Translation](workflows/translation.md) |
