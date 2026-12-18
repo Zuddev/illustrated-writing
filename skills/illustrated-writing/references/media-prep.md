@@ -13,7 +13,7 @@ python3 scripts/prepare.py \
 
 | Input | Local dependencies | Result |
 | --- | --- | --- |
-| PDF | Pillow and pypdfium2 | One PNG per page, 1920 pixels on the long edge, with available text in the manifest |
+| PDF | Pillow and pypdfium2 | One PNG per page, 1920 pixels on the long edge, available text in the manifest, plus page aspect-ratio geometry (`width / height >= 1.25` marks landscape slide decks, including `.pptx.pdf` exports without `slides` in the filename) |
 | PPTX | PDF dependencies plus LibreOffice with `soffice` or `libreoffice` on PATH and the deck fonts installed | PDF rendering of a temporary copy, including hidden slides |
 | Photo directory | Pillow, plus pillow-heif for HEIC or HEIF | Full-size JPEG or transparent PNG copies, with orientation applied and embedded metadata removed |
 | Recording | FFmpeg's `ffprobe` on PATH | Duration in `audio.duration_seconds`. The recording stays in place |

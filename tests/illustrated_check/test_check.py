@@ -25,14 +25,24 @@ class CheckTests(unittest.TestCase):
             "notes": [{"text": "Study", "url": "https://example.org/study"}],
         }
 
-    def check(self, error=None, original=None):
+    def check(self, error=None, original=None, mode=None, article_path=None, omit_manifest=False):
         command = [sys.executable, CLI]
-        for option, value in (("article", self.article), ("manifest", self.manifest),
-                              ("original", original)):
-            if value is not None:
-                path = self.root / (option + ".json")
-                path.write_text(json.dumps(value), encoding="utf-8")
-                command.extend(["--" + option, path])
+        if mode is not None:
+            command.extend(["--mode", mode])
+        if article_path is not None:
+            command.extend(["--article", article_path])
+        else:
+            path = self.root / "article.json"
+            path.write_text(json.dumps(self.article), encoding="utf-8")
+            command.extend(["--article", path])
+        if not omit_manifest and self.manifest is not None:
+            mpath = self.root / "manifest.json"
+            mpath.write_text(json.dumps(self.manifest), encoding="utf-8")
+            command.extend(["--manifest", mpath])
+        if original is not None:
+            opath = self.root / "original.json"
+            opath.write_text(json.dumps(original), encoding="utf-8")
+            command.extend(["--original", opath])
         result = subprocess.run(command, capture_output=True, text=True)
         self.assertNotIn("Traceback", result.stderr)
         if error is None:
@@ -141,3 +151,104 @@ class CheckTests(unittest.TestCase):
         self.check("body")
         self.manifest.pop("audio")
         self.check("duration")
+
+    def test_uncaptioned_room_photos_vs_captioned_slides(self):
+        self.illustrate()
+        self.manifest["assets"].append({"id": "photo-002", "kind": "photo", "path": "room.jpg"})
+        (self.root / "room.jpg").touch()
+        self.article["cover"].pop("caption")
+        self.article["blocks"].append({"type": "image", "asset": "photo-002",
+                                       "alt": "Speaker beside projected chart",
+                                       "source": "Event photo-002"})
+        self.check()
+        self.check(mode="recap")
+
+        self.article["cover"]["caption"] = "Attendees listen intently."
+        self.check()
+        self.check("room photo", mode="recap")
+        self.article["cover"].pop("caption")
+
+        slide_block = next(b for b in self.article["blocks"]
+                           if b.get("type") == "image" and b.get("asset") == "slide-003")
+        slide_block.pop("caption")
+        self.check("caption")
+        self.check("caption", mode="recap")
+
+    def test_recap_mode_rejects_tables_colon_headings_and_visible_timestamps(self):
+        self.article["title"] = "When 7:00 a.m. is still night"
+        self.check(mode="recap")
+
+        self.article["title"] = "Gene Therapy: Mechanisms and Limits"
+        self.check("colon H1", mode="recap")
+
+        self.article["title"] = "基因疗法：五类路线与边界"
+        self.check("colon H1", mode="recap")
+
+        self.article["title"] = "一针基因疗法打进身体之后"
+        self.article["blocks"][0]["text"] = "质粒：染色体旁边的邻居"
+        self.check("colon subhead", mode="recap")
+
+        self.article["blocks"][0]["text"] = "质粒只停留几周但血管能留五年"
+        self.article["blocks"][1]["text"] = "| 路线 | 时长 |\n| --- | --- |\n| mRNA | 数天 | [1]"
+        self.check("summary tables", mode="recap")
+
+        self.article["blocks"][1]["text"] = "讲者在 [12:34] 提到肝脏截留。 [1]"
+        self.check("timestamps", mode="recap")
+
+    def test_markdown_and_html_recap_checks(self):
+        md = self.root / "recap.md"
+        md.write_text(
+            "# 一针基因疗法打进身体之后\n\n"
+            "*从 mRNA 到病毒载体，五类药物里只有一种直接改写染色体。*\n\n"
+            "![](recap-cover.jpg)\n\n"
+            "## 质粒只停留几周，长出的血管能留五年\n\n"
+            "质粒进入细胞核借用转录机器造蛋白，但不会嵌进染色体。\n\n"
+            "![下肢动脉造影对比](recap-fig-2.png)\n"
+            "*治疗前与 6 个月后的下肢动脉造影，150 例随访无不良事件。*\n\n"
+            "![](recap-room-qa.jpg)\n",
+            encoding="utf-8",
+        )
+        self.check(mode="recap", article_path=md, omit_manifest=True)
+
+        md.write_text(md.read_text(encoding="utf-8") + "*观众认真记笔记。*\n", encoding="utf-8")
+        self.check("room photo", mode="recap", article_path=md, omit_manifest=True)
+
+        bad_slide_md = self.root / "bad_slide.md"
+        bad_slide_md.write_text(
+            "# 一针基因疗法打进身体之后\n\n"
+            "![下肢动脉造影](recap-fig-2.png)\n\n"
+            "这段没有给机制图配图注。\n",
+            encoding="utf-8",
+        )
+        self.check("requires a caption", mode="recap", article_path=bad_slide_md, omit_manifest=True)
+
+        bad_table_md = self.root / "bad_table.md"
+        bad_table_md.write_text(
+            "# 一针基因疗法打进身体之后\n\n"
+            "| 类别 | 改写染色体 |\n| --- | --- |\n| mRNA | 否 |\n",
+            encoding="utf-8",
+        )
+        self.check("summary tables", mode="recap", article_path=bad_table_md, omit_manifest=True)
+
+        html = self.root / "recap.html"
+        html.write_text(
+            "<!doctype html><html><body><article>"
+            "<h1>一针基因疗法打进身体之后</h1>"
+            '<figure class="cover photo"><img src="cover.jpg" alt="Speaker at diagram"></figure>'
+            "<h2>单碱基编辑与绕不开的肝脏</h2><p>静脉载体多被肝脏截留。</p>"
+            '<figure class="slide"><img src="slide3.png" alt="ORION-1 curve">'
+            "<figcaption>单针 180 天平均降低 LDL-C 38.4%。</figcaption></figure>"
+            "</article></body></html>",
+            encoding="utf-8",
+        )
+        self.check(mode="recap", article_path=html, omit_manifest=True)
+
+        captioned_room_html = self.root / "bad_room.html"
+        captioned_room_html.write_text(
+            html.read_text(encoding="utf-8").replace(
+                '</figure><h2>',
+                '<figcaption>现场观众提问。</figcaption></figure><h2>',
+            ),
+            encoding="utf-8",
+        )
+        self.check("room photo", mode="recap", article_path=captioned_room_html, omit_manifest=True)

@@ -14,6 +14,7 @@ from pathlib import Path
 from zipfile import BadZipFile, ZipFile
 
 PHOTO_TYPES = {".png", ".jpg", ".jpeg", ".webp", ".tif", ".tiff", ".heif", ".heic"}
+LANDSCAPE_SLIDE_RATIO = 1.25
 OFFICE_SETTINGS = """<oor:items xmlns:oor="http://openoffice.org/2001/registry">
 <item oor:path="/org.openoffice.Office.Common/Security/Scripting">
 <prop oor:name="DisableMacrosExecution" oor:op="fuse"><value>true</value></prop>
@@ -91,6 +92,7 @@ def render_slides(source, out, scratch):
     import pypdfium2 as pdfium
 
     (out / "slides").mkdir()
+    ratios = []
     try:
         document = pdfium.PdfDocument(str(source))
         try:
@@ -98,15 +100,18 @@ def render_slides(source, out, scratch):
                 raise ValueError("missing slides after conversion. Check the deck or export a PDF.")
             for index in range(len(document)):
                 page = document[index]
+                width, height = page.get_size()
+                if height > 0:
+                    ratios.append(width / height)
                 identifier = f"slide-{index + 1:03}"
                 path = f"slides/{identifier}.png"
                 text = page.get_textpage().get_text_bounded().replace("\r\n", "\n").strip()
-                bitmap = page.render(scale=1920 / max(page.get_size()))
+                bitmap = page.render(scale=1920 / max(width, height))
                 bitmap.to_pil().save(out / path)
                 bitmap.close()
                 page.close()
                 yield {"id": identifier, "kind": "slide", "path": path,
-                       "slide": index + 1, "text": text}
+                       "slide": index + 1, "text": text}, ratios
         finally:
             document.close()
     except pdfium.PdfiumError as error:
@@ -188,10 +193,18 @@ def prepare(args, out, scratch):
     if args.audio:
         manifest["audio"] = {**source_info(args.audio), "duration_seconds": duration(args.audio)}
     if args.deck:
-        slides = list(render_slides(args.deck, out, scratch))
+        rendered = list(render_slides(args.deck, out, scratch))
+        slides = [item for item, _ in rendered]
+        ratios = sorted(rendered[-1][1]) if rendered and rendered[-1][1] else []
+        median_ratio = round(ratios[len(ratios) // 2], 3) if ratios else 0.0
         assets.extend(slides)
         sheets.extend(contact_sheets(slides, out))
-        manifest["deck"] = {**source_info(args.deck), "pages": len(slides)}
+        manifest["deck"] = {
+            **source_info(args.deck),
+            "pages": len(slides),
+            "aspect_ratio": median_ratio,
+            "landscape": median_ratio >= LANDSCAPE_SLIDE_RATIO,
+        }
     if args.photos:
         photos = list(prepare_photos(args.photos, out))
         assets.extend(photos)
