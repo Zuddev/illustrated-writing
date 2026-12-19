@@ -140,3 +140,20 @@ class PrepareTests(unittest.TestCase):
         source.write_bytes(b"\xff")
         self.assertIn("UTF-8", self.prepare("--transcript", source, fail=True))
         self.assertFalse(self.out.exists() and any(self.out.iterdir()))
+
+    @unittest.skipUnless(PILLOW and PDFIUM, "requires Pillow and pypdfium2")
+    def test_detects_landscape_slide_pdf_vs_portrait_document(self):
+        from PIL import Image
+        Image.init()
+        landscape = self.root / "talk.pptx.pdf"
+        Image.new("RGB", (320, 180), "white").save(landscape)
+        res_land = self.prepare("--deck", landscape)
+        self.assertTrue(res_land["deck"]["landscape"])
+        self.assertGreaterEqual(res_land["deck"]["aspect_ratio"], 1.25)
+
+        self.out = self.root / "portrait_out"
+        portrait = self.root / "transcript_handout.pdf"
+        Image.new("RGB", (180, 260), "white").save(portrait)
+        res_port = self.prepare("--deck", portrait)
+        self.assertFalse(res_port["deck"]["landscape"])
+        self.assertLess(res_port["deck"]["aspect_ratio"], 1.25)

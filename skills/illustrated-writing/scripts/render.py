@@ -98,9 +98,14 @@ def render(article, assets):
         kind, path = assets[identifier]
         picture = embed(path)
         alt = escape(field(item, "alt"))
+        classes = "cover " + kind if cover else kind
+        raw_caption = item.get("caption") if isinstance(item, dict) else None
+        if kind == "photo" and (raw_caption is None or (isinstance(raw_caption, str) and not raw_caption.strip())):
+            if isinstance(item, dict) and "source" in item:
+                field(item, "source")
+            return f'<figure class="{classes}"><img {picture} alt="{alt}"></figure>'
         caption = linked(field(item, "caption"))
         source = linked(field(item, "source"))
-        classes = "cover " + kind if cover else kind
         return (
             f'<figure class="{classes}"><img {picture} alt="{alt}">'
             f'<figcaption>{caption}<small>{source}</small></figcaption></figure>'

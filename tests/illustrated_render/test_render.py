@@ -147,3 +147,13 @@ class RenderTests(unittest.TestCase):
         self.assets.pop()
         self.article["blocks"][0]["type"] = "html"
         self.render(fail=True)
+
+    def test_uncaptioned_room_photo_omits_figcaption_while_slide_keeps_caption(self):
+        self.article["cover"].pop("caption")
+        html = self.render()
+        self.assertIn('<figure class="cover photo"><img ', html)
+        self.assertNotIn("Studio archive", html)
+        self.assertIn("<figcaption>How the light shifts.<small>Slide 1 · 03:45</small></figcaption>", html)
+
+        self.article["blocks"][2].pop("caption")
+        self.render(fail=True)
