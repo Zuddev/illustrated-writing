@@ -1,4 +1,4 @@
-"""Check article structure, source references, Recap 7:2:1 rules and optional transcript excerpts offline."""
+"""Check article structure, source references, Recap visual/timestamp rules and optional transcript excerpts offline."""
 
 import argparse
 import json
@@ -10,8 +10,6 @@ from pathlib import Path
 
 from render import entries, field, index_assets, note_html
 
-COLON_HEADING_RE = re.compile(r"：|(?<!\d):(?!\d)")
-MD_TABLE_SEP_RE = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?\s*$", re.M)
 VISIBLE_TIMESTAMP_RE = re.compile(r"(?:\[\d{1,2}:\d{2}(?::\d{2})?\]|@\d{1,2}:\d{2}(?::\d{2})?)")
 MD_IMAGE_RE = re.compile(r"^!\[([^\]]*)\]\(([^)]+)\)\s*$")
 MD_ITALIC_CAPTION_RE = re.compile(r"^(?:\*(?!\*)[^*\n]+\*|_(?!_)[^_\n]+_)\s*$")
@@ -31,18 +29,12 @@ def figures(article):
             yield block
 
 
-def check_recap_heading(text, level):
-    if COLON_HEADING_RE.search(text):
-        if level == "h1":
-            raise ValueError("two-part colon H1 title is not allowed in recap mode")
-        raise ValueError(f"colon subhead is not allowed in recap mode: {text}")
+def check_recap_heading(text, _level):
     if VISIBLE_TIMESTAMP_RE.search(text):
         raise ValueError("visible timestamps are not allowed in recap headings")
 
 
 def check_recap_prose(text):
-    if MD_TABLE_SEP_RE.search(text):
-        raise ValueError("Markdown summary tables are not allowed in recap mode")
     if VISIBLE_TIMESTAMP_RE.search(text):
         raise ValueError("visible timestamps are not allowed in recap prose")
 
@@ -236,8 +228,6 @@ def check_html_document(text, mode="article"):
     if not parser.h1 or not parser.h1[0]:
         raise ValueError("expected nonempty H1 title")
     if mode == "recap":
-        if parser.tables > 0:
-            raise ValueError("Markdown summary tables are not allowed in recap mode")
         for title in parser.h1:
             check_recap_heading(title, "h1")
         for heading in parser.h2:
@@ -328,8 +318,6 @@ def check_markdown_document(text, mode="article"):
     if "<figure" in text or "<table" in text:
         html_parser = _HTMLStructureParser()
         html_parser.feed(text)
-        if mode == "recap" and html_parser.tables > 0:
-            raise ValueError("Markdown summary tables are not allowed in recap mode")
         for idx, fig in enumerate(html_parser.figures, 1):
             captioned = bool(fig["caption"])
             if fig["kind"] == "slide" and not captioned:
