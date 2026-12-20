@@ -1,3 +1,0 @@
-# Optional explanatory chart
-
-Use a supplied legible figure first. If a chart was requested and the underlying table is available, verify the population, denominator, time interval, unit and missing values. Choose a bar chart for a common baseline or a line for an ordered series. Render locally from the table using a trusted plotting tool. Check tick labels at phone width and compare every plotted value with the source. Credit the data, mark the chart as newly drawn and keep the table with the working notes. Never extract precise values from a visual estimate. Do not substitute a redraw in a source-only run.

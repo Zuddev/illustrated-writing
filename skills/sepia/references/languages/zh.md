@@ -125,6 +125,18 @@ Reported by Taiwan editors and readers in 2026 (自由時報 2026-07-12; 數位�
 | Three parallel clauses or images, everywhere | §2 rule of three | Only the three-item 頓號 list (A、B、C) was counted: 59% of articles contain one. Parallel clauses and images were not counted and stay unmeasured | 頓號 list in 8–32% of pieces vs 59% T; weak (§1c weak) |
 | Paragraph openers 「其實…」「事實上…」; abstractions in quotation marks (「趨勢」「關鍵」「必然」) | §3 formula phrases | Only sentence-initial 「其實」 was counted: 15% of articles contain one. 「事實上」 and quoted abstractions were not counted and stay unmeasured | 0–5% of pieces vs 15% T; weak (§1c weak) |
 
+### Simplified Chinese empirical, technical & talk-synthesis heuristics (Press editorial additions)
+
+Observed in 2025–2026 Simplified Chinese scientific, biohacking, and talk-derived drafts (`zh-Hans`). Treat these as structural and register heuristics under `professional-pass.md` checks 6–10 and `SKILL.md` Calibration (not corpus cutoffs):
+
+| Simplified Chinese pattern | Maps to | Editorial fix |
+|---|---|---|
+| Self-announcing summary subheads (`## 先看结论`, `## 核心要点`, `## 一句话总结`, `## 省流版`, `## 总结与展望`) + duplicate study-recap table repeating the previous paragraphs | `SLOPSHAPE-2026`; `professional-pass.md` checks 6 & 7 | Delete the summary box and duplicate recap table; open paragraph 1 directly on the strongest concrete number or contrast and state each dataset once |
+| Academic review-paper title formulas (`# X与Y：从A机制到B干预`) and ops/PR slogans (`核心干货`, `深度复盘`, `六大法则`, `底层逻辑`, `颗粒度`) | `professional-pass.md` check 6; `style-pass.md` §3 | Name the real phenomenon, variable, or puzzle in plain practitioner words (`# 述情障碍为什么会伤心脏`, `# 红光理疗剂量边界：波长、贴肤距离与照射频次`) |
+| Self-answered rhetorical transitions (`为什么会这样？原因有二`, `读不懂情绪真会要命吗？数据显示…`) | `model-fingerprints.md` `"Question? Answer."`; `journalism.md` tell row 11 | Delete the rhetorical question; state the next mechanism or counter-evidence directly (`但晚去急诊并不能解释全部风险。`), or let a short `##` heading switch topics |
+| Pre-list announcer + bold-colon bullet walls (`先说清三件事：` + `- **加粗短语**：一段解释` × 3) | `professional-pass.md` check 6; `style-pass.md` §2 rule of three | Write real, unevenly sized paragraphs for arguments and caveats; reserve plain numbered steps or compact tables strictly for sequential protocols or raw multi-row measurements |
+| Register-band overshoot in either direction: stiff review-paper noun-piles (`编码断层`, `完成认知闭环`, `致病路径横跨两条链路`, `给出权重切分`) vs. forced buddy-slang pasted over an AI outline (`说白了`, `死穴`, `把网线拔了`, `挺消停`) | `SKILL.md` Calibration ("Aim at the band, not the opposite pole"); `style-pass.md` §5 & §7 | Write clean, direct spoken-written sentences around exact technical nouns (`没维 D 时钙只吸收 15%`, `控制 11 项干扰变量后，TAS-26 每高 1 分风险上升 1.2%`) |
+
 ## 5 Not signals in Chinese
 
 Punctuation density and comma or period counts (§1: contradictory measures); long sentences counted in words (humans are longer); paragraph count (ChatGPT split *more*, the reverse of the folk belief that AI writes one block); word-frequency level (Z finds humans using commoner words, J finds LLMs doing so — two corpora, two eras, no rule). Mainland Chinese lexicon in a Taiwan venue (視頻、軟件、質量 for 影片、軟體、品質) is a register mismatch under the venue-corpus guardrail in `SKILL.md`, not an AI tell: fix it only when the venue is Taiwanese and the author's own samples do not use it. In Traditional Chinese journalism (T): a single 「不是…而是」, a three-item 頓號 list, a single 「──」, and 「此外」 or 「然而」 standing alone are register-normal (§1b); connectives chained across clauses remain the §2 case. Long sentences are not a machine signal in this register: the machine side is shorter (§1c).

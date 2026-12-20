@@ -11,7 +11,7 @@ import wave
 import zipfile
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parents[2] / "skills/illustrated-writing/scripts/prepare.py"
+SCRIPT = Path(__file__).resolve().parents[2] / "skills/press/scripts/prepare.py"
 PILLOW = importlib.util.find_spec("PIL")
 PDFIUM = importlib.util.find_spec("pypdfium2")
 

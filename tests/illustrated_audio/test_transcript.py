@@ -8,7 +8,7 @@ import unittest
 import wave
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parents[2] / "skills/illustrated-writing/scripts/transcript.py"
+SCRIPT = Path(__file__).resolve().parents[2] / "skills/press/scripts/transcript.py"
 
 
 class MergeTest(unittest.TestCase):

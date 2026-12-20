@@ -1,4 +1,0 @@
-interface:
-  display_name: "Illustrated Writing"
-  short_description: "Turn talks and slides into illustrated articles"
-  default_prompt: "Use $illustrated-writing to turn my materials into an illustrated article. Explain the subject with the strongest available visuals and check the facts."
