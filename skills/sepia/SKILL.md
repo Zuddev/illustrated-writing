@@ -1,6 +1,6 @@
 ---
 name: sepia
-description: Make AI-generated writing read as human-written, in fiction and in professional prose. Repairs the narrative architecture of fiction and stories (based on StoryScope, arXiv:2604.03136); routes professional text through domain rules for release notes, announcements, PR and issue replies, code-review comments, incident postmortems, tickets, work orders, technical articles, blog posts, and long-form journalism. Four operations - write, review (diagnose AI tells without editing), refactor (minimal in-place edits), recreate (full rewrite). Use when asked to humanize, de-AI, unslop, or strip AI flavor from any text; when writing or revising any of these document types; or whenever output must not read as machine-written.
+description: Make AI-generated writing read as human-written in fiction and professional prose. Repairs fiction narrative structure (StoryScope, arXiv:2604.03136) and routes professional text through domain rules for release notes, announcements, PR/issue replies, code reviews, postmortems, tickets, technical articles, blog posts, and journalism across four operations (write, review, refactor, recreate). Use when writing, revising, or stripping AI tells so output does not read as machine-written.
 license: MIT
 metadata:
   version: "0.14.0"
