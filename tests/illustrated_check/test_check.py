@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-CLI = Path(__file__).resolve().parents[2] / "skills/illustrated-writing/scripts/check.py"
+CLI = Path(__file__).resolve().parents[2] / "skills/press/scripts/check.py"
 
 
 class CheckTests(unittest.TestCase):
@@ -192,6 +192,12 @@ class CheckTests(unittest.TestCase):
 
         self.article["blocks"][1]["text"] = "讲者在 [12:34] 提到肝脏截留。 [1]"
         self.check("timestamps", mode="recap")
+        self.article["blocks"][1]["text"] = "| 波长 | 穿透深度 |\n| --- | --- |\n| 660 nm | 0.3–0.5 cm | [1]"
+
+        for ai_h2 in ("先看结论", "TL;DR", "Key Takeaways", "总结与展望"):
+            self.article["blocks"][0]["text"] = ai_h2
+            self.check("self-announcing summary heading", mode="recap")
+        self.article["blocks"][0]["text"] = "波长与穿透深度"
 
     def test_markdown_and_html_recap_checks(self):
         md = self.root / "recap.md"

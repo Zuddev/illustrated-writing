@@ -10,7 +10,7 @@ import unittest
 from html.parser import HTMLParser
 from pathlib import Path
 
-CLI = Path(__file__).resolve().parents[2] / "skills/illustrated-writing/scripts/render.py"
+CLI = Path(__file__).resolve().parents[2] / "skills/press/scripts/render.py"
 
 
 class Tags(HTMLParser):
