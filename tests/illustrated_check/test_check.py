@@ -174,23 +174,21 @@ class CheckTests(unittest.TestCase):
         self.check("caption")
         self.check("caption", mode="recap")
 
-    def test_recap_mode_rejects_tables_colon_headings_and_visible_timestamps(self):
+    def test_recap_mode_allows_direct_colon_headings_and_protocol_tables_while_rejecting_visible_timestamps(self):
         self.article["title"] = "When 7:00 a.m. is still night"
         self.check(mode="recap")
 
-        self.article["title"] = "Gene Therapy: Mechanisms and Limits"
-        self.check("colon H1", mode="recap")
+        self.article["title"] = "Oura v3 vs Multichannel EEG: Why Deep Sleep Overpredicts by 50%"
+        self.check(mode="recap")
 
-        self.article["title"] = "基因疗法：五类路线与边界"
-        self.check("colon H1", mode="recap")
+        self.article["title"] = "红光理疗剂量边界：波长、贴肤距离与照射频次"
+        self.article["blocks"][0]["text"] = "波长与穿透深度：660 nm 表层 vs 808 nm 深层关节"
+        self.article["blocks"][1]["text"] = "| 波长 | 穿透深度 |\n| --- | --- |\n| 660 nm | 0.3–0.5 cm | [1]"
+        self.check(mode="recap")
 
-        self.article["title"] = "一针基因疗法打进身体之后"
-        self.article["blocks"][0]["text"] = "质粒：染色体旁边的邻居"
-        self.check("colon subhead", mode="recap")
-
-        self.article["blocks"][0]["text"] = "质粒只停留几周但血管能留五年"
-        self.article["blocks"][1]["text"] = "| 路线 | 时长 |\n| --- | --- |\n| mRNA | 数天 | [1]"
-        self.check("summary tables", mode="recap")
+        self.article["blocks"][0]["text"] = "波长与穿透深度 @12:34"
+        self.check("timestamps", mode="recap")
+        self.article["blocks"][0]["text"] = "波长与穿透深度"
 
         self.article["blocks"][1]["text"] = "讲者在 [12:34] 提到肝脏截留。 [1]"
         self.check("timestamps", mode="recap")
@@ -222,13 +220,13 @@ class CheckTests(unittest.TestCase):
         )
         self.check("requires a caption", mode="recap", article_path=bad_slide_md, omit_manifest=True)
 
-        bad_table_md = self.root / "bad_table.md"
-        bad_table_md.write_text(
-            "# 一针基因疗法打进身体之后\n\n"
-            "| 类别 | 改写染色体 |\n| --- | --- |\n| mRNA | 否 |\n",
+        table_md = self.root / "protocol_table.md"
+        table_md.write_text(
+            "# 红光理疗剂量边界：波长、贴肤距离与照射频次\n\n"
+            "| 波长 | 穿透深度 |\n| --- | --- |\n| 660 nm | 0.3–0.5 cm |\n",
             encoding="utf-8",
         )
-        self.check("summary tables", mode="recap", article_path=bad_table_md, omit_manifest=True)
+        self.check(mode="recap", article_path=table_md, omit_manifest=True)
 
         html = self.root / "recap.html"
         html.write_text(
